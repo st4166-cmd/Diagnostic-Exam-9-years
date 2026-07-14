@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Heroes - English Diagnostic Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0fdf4;
+            background-image: radial-gradient(#bbf7d0 2px, transparent 2px);
+            background-size: 30px 30px;
+            color: #1f2937;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border: 4px solid #ffffff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to bottom, #3b82f6, #2563eb);
+            box-shadow: 0 4px 0 #1d4ed8;
+            transition: all 0.1s;
+        }
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #1d4ed8;
+        }
+        .btn-primary:disabled {
+            background: #9ca3af;
+            box-shadow: 0 4px 0 #6b7280;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        .sticker {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            background-color: white;
+            border: 4px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 10px;
+            box-shadow: 3px 3px 0px #cbd5e1;
+            margin: 10px;
+            transform: rotate(-2deg);
+            transition: transform 0.2s;
+        }
+        .sticker:hover {
+            transform: rotate(2deg) scale(1.05);
+        }
+
+        .option-btn {
+            border: 3px solid #e5e7eb;
+            transition: all 0.2s;
+        }
+        .option-btn:hover {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .option-btn.selected {
+            border-color: #22c55e;
+            background-color: #f0fdf4;
+            box-shadow: 0 4px 0 #16a34a;
+            transform: translateY(-2px);
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .hidden-step { display: none !important; }
+        
+        .rubric-table th, .rubric-table td {
+            border: 2px solid #e5e7eb;
+            padding: 12px;
+            text-align: center;
+        }
+        .rubric-table th { background-color: #f3f4f6; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 md:p-8">
+
+    <!-- App Container -->
+    <div id="app" class="w-full max-w-4xl mx-auto">
+        
+        <!-- Welcome Screen -->
+        <div id="screen-welcome" class="glass-card p-8 md:p-12 text-center">
+            <div class="sticker text-6xl mb-6">🦸‍♂️🦸‍♀️</div>
+            <h1 class="text-4xl md:text-5xl font-black text-blue-600 mb-4 tracking-tight">Smart Heroes<br><span class="text-2xl text-gray-600">Placement Test</span></h1>
+            <p class="text-lg text-gray-600 mb-8 font-semibold">Welcome! Let's discover your English superpower level.</p>
+            
+            <div class="max-w-sm mx-auto space-y-6">
+                <div class="text-left">
+                    <label class="block text-gray-700 font-bold mb-2">My Full Name is:</label>
+                    <input type="text" id="studentName" placeholder="e.g. Maria Gonzalez" class="w-full p-4 border-4 border-blue-200 rounded-xl text-lg focus:outline-none focus:border-blue-500 font-semibold text-center">
+                </div>
+                
+                <div class="text-left">
+                    <label class="block text-gray-700 font-bold mb-2">I am ___ years old:</label>
+                    <div class="flex gap-4">
+                        <button class="age-btn flex-1 p-4 border-4 border-blue-200 rounded-xl text-2xl font-black text-blue-500 hover:bg-blue-50 transition" onclick="selectAge(8, this)">8</button>
+                        <button class="age-btn flex-1 p-4 border-4 border-blue-200 rounded-xl text-2xl font-black text-blue-500 hover:bg-blue-50 transition" onclick="selectAge(9, this)">9</button>
+                    </div>
+                </div>
+
+                <button onclick="startDiagnostic()" class="btn-primary w-full text-white font-black text-xl py-4 rounded-xl mt-4">
+                    START ADVENTURE! <i class="fa-solid fa-rocket ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Section Intro Screen -->
+        <div id="screen-intro" class="glass-card p-8 md:p-12 text-center hidden-step">
+            <div id="intro-icon" class="text-6xl mb-6 pulse-animation">🎧</div>
+            <h2 id="intro-title" class="text-3xl md:text-4xl font-black text-indigo-600 mb-4">Section Title</h2>
+            <div class="bg-indigo-50 border-4 border-indigo-100 rounded-2xl p-6 mb-8">
+                <p id="intro-desc" class="text-xl text-indigo-900 font-bold">Instructions here.</p>
+            </div>
+            <button onclick="startCurrentSection()" class="btn-primary px-8 text-white font-black text-xl py-4 rounded-xl">
+                I'm Ready! <i class="fa-solid fa-check ml-2"></i>
+            </button>
+        </div>
+
+        <!-- Question Screen -->
+        <div id="screen-question" class="glass-card p-6 md:p-10 hidden-step relative overflow-hidden">
+            <!-- Progress bar -->
+            <div class="absolute top-0 left-0 w-full h-3 bg-gray-200">
+                <div id="progress-bar" class="h-full bg-green-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div class="flex justify-between items-center mb-6 mt-4">
+                <span id="section-badge" class="bg-indigo-100 text-indigo-800 font-black px-4 py-1 rounded-full border-2 border-indigo-200 text-sm tracking-wide uppercase">SECTION</span>
+                <span id="question-counter" class="text-gray-500 font-bold">Q 1</span>
+            </div>
+
+            <!-- Content Area -->
+            <div id="question-content" class="min-h-[300px] flex flex-col justify-center items-center">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Navigation -->
+            <div class="mt-8 flex justify-end border-t-2 border-gray-100 pt-6">
+                <button id="btn-next" onclick="nextQuestion()" class="btn-primary px-8 py-3 text-white font-black text-lg rounded-xl flex items-center hidden">
+                    NEXT <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="screen-results" class="glass-card p-6 md:p-10 hidden-step">
+            <div class="text-center mb-8 border-b-4 border-yellow-200 pb-8">
+                <div class="sticker text-6xl mb-4">🏆</div>
+                <h2 class="text-3xl font-black text-gray-800 mb-2">Diagnostic Complete!</h2>
+                <h3 id="result-name" class="text-2xl text-blue-600 font-bold mb-4">Student Name</h3>
+                
+                <div class="bg-yellow-50 border-4 border-yellow-400 rounded-2xl p-6 inline-block mb-4 shadow-lg">
+                    <p class="text-gray-600 font-bold mb-1 uppercase tracking-wider">Suggested Level</p>
+                    <p id="result-level" class="text-4xl font-black text-yellow-600">Smart Heroes 3 (A1+)</p>
+                    <p id="result-score" class="text-lg font-bold text-gray-500 mt-2">Score: 0</p>
+                </div>
+
+                <div class="bg-red-50 text-red-700 p-4 rounded-xl border-2 border-red-200 font-bold flex items-center justify-center gap-3 animate-pulse">
+                    <i class="fa-solid fa-camera text-2xl"></i>
+                    <span>IMPORTANT: Hi student, please take a screenshot of this page to save the results!</span>
+                </div>
+            </div>
+
+            <!-- Rubric Map -->
+            <div class="mb-10">
+                <h3 class="text-2xl font-black text-gray-800 mb-4 flex items-center gap-2"><i class="fa-solid fa-map"></i> Level Map & Rubric</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full rubric-table text-sm font-semibold text-gray-700 bg-white rounded-xl shadow-sm">
+                        <thead>
+                            <tr>
+                                <th>Score</th>
+                                <th>CEFR Level</th>
+                                <th>Smart Heroes Book</th>
+                                <th>Description / Skills</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="row-A1-1">
+                                <td>0 - 10</td>
+                                <td>Pre-A1 / A1.1</td>
+                                <td>Book 1</td>
+                                <td>Basic vocabulary, numbers, colors. Needs TPR and high visual support.</td>
+                            </tr>
+                            <tr id="row-A1-2">
+                                <td>11 - 20</td>
+                                <td>A1.2</td>
+                                <td>Book 2</td>
+                                <td>Can understand simple sentences (Present Continuous, basic prepositions).</td>
+                            </tr>
+                            <tr id="row-A1-plus">
+                                <td>21 - 30</td>
+                                <td>A1+</td>
+                                <td>Book 3</td>
+                                <td>Daily routines, basic abilities (can/can't), short sequence texts.</td>
+                            </tr>
+                            <tr id="row-A2-1">
+                                <td>31 - 40</td>
+                                <td>A2.1</td>
+                                <td>Book 4</td>
+                                <td>Frequency adverbs, giving advice (should), giving reasons (because).</td>
+                            </tr>
+                            <tr id="row-A2-2">
+                                <td>41 - 50</td>
+                                <td>A2.2</td>
+                                <td>Book 5</td>
+                                <td>Past simple actions, future plans (going to), sequencing events.</td>
+                            </tr>
+                            <tr id="row-A2-plus">
+                                <td>51 - 60</td>
+                                <td>A2+</td>
+                                <td>Book 6</td>
+                                <td>Comparatives, superlatives, conditional (if), relative clauses.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Detailed Answers -->
+            <div>
+                <h3 class="text-2xl font-black text-gray-800 mb-4 flex items-center gap-2"><i class="fa-solid fa-list-check"></i> Answer Review</h3>
+                <div id="review-list" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA & STATE ---
+        let student = { name: '', age: null };
+        let state = {
+            currentSectionIdx: 0,
+            currentQuestionIdx: 0,
+            score: 0,
+            answers: []
+        };
+        let audioPlayCount = 0;
+
+        // Database of Questions grouped by 5 Skills
+        const sectionsData = [
+            // SECTION 1: LISTENING (12 Questions)
+            {
+                id: 'listening',
+                title: 'Section 1: Listening',
+                icon: '🎧',
+                instructions: 'Listen to the audio carefully. You can only press PLAY 2 times! Choose the correct picture or answer.',
+                questions: [
+                    { qId: 'L1', book: 1, type: 'mcq', text: "What color is Timmy's new marker?", audio: "Hi, Sarah! Look at my new desk object. It's not a pencil, it's a giant yellow marker!", visual: '🖍️', options: ['Yellow', 'Red', 'Blue'], correct: 'Yellow' },
+                    { qId: 'L2', book: 1, type: 'mcq', text: "What does the teacher want the children to do at the end?", audio: "Okay, children, please stand up and stretch your arms. Now, sit down quietly on your chairs and open your books.", visual: '👩‍🏫', options: ['Stand up', 'Sit down quietly', 'Read out loud'], correct: 'Sit down quietly' },
+                    { qId: 'L3', book: 2, type: 'mcq', text: "Whose house is the girl describing?", audio: "My uncle lives in a very big house. It has a beautiful garden, two bathrooms, and a modern garage for his red car.", visual: '🏠', options: ["Her grandfather's", "Her father's", "Her uncle's"], correct: "Her uncle's" },
+                    { qId: 'L4', book: 2, type: 'mcq', text: "What is the weather like today?", audio: "Good morning! Pack your winter coats today because it is freezing and snowing in the mountains!", visual: '🌨️', options: ['Hot and sunny', 'Freezing and snowy', 'Rainy and warm'], correct: 'Freezing and snowy' },
+                    { qId: 'L5', book: 3, type: 'mcq', text: "What is the brother's profession?", audio: "My older brother is a vet. He loves his job because he can cure sick animals like dogs, cats, and birds at his clinic.", visual: '🐶', options: ['A doctor', 'A chef', 'A vet'], correct: 'A vet' },
+                    { qId: 'L6', book: 3, type: 'mcq', text: "Where does the girl live?", audio: "Hi! I am from France. I live in Paris, but my mother is Canadian. I love speaking French with my friends.", visual: '🗼', options: ['In Canada', 'In Paris', 'In London'], correct: 'In Paris' },
+                    { qId: 'L7', book: 4, type: 'mcq', text: "What is the mother advising Tommy NOT to do?", audio: "Tommy, you shouldn't eat those potato chips. You have a terrible stomachache! You should drink some warm water and rest.", visual: '🤒', options: ['Drink warm water', 'Eat potato chips', 'Sleep in bed'], correct: 'Eat potato chips' },
+                    { qId: 'L8', book: 4, type: 'mcq', text: "Where are they going tomorrow?", audio: "Hello everyone! Tomorrow we are going camping in the forest. Remember to bring a sleeping bag and a flashlight because we will sleep in tents.", visual: '🏕️', options: ['To a hotel', 'Camping in the forest', 'To a theme park'], correct: 'Camping in the forest' },
+                    { qId: 'L9', book: 5, type: 'mcq', text: "What did the detective find near the door?", audio: "We arrived at the apartment very quickly. We searched the floor and found a mysterious footprint near the door, but the money was gone.", visual: '🕵️', options: ['Stolen cash', 'A mysterious footprint', 'A magnifying glass'], correct: 'A mysterious footprint' },
+                    { qId: 'L10', book: 5, type: 'mcq', text: "Why does the boy's family unplug the appliances?", audio: "To protect our planet, my family always unplugs the television and the microwave when we leave the house. It helps save energy!", visual: '🔌', options: ['Because they are broken', 'To save energy', 'To watch a movie'], correct: 'To save energy' },
+                    { qId: 'L11', book: 6, type: 'mcq', text: "What will happen if humans continue to cut down trees?", audio: "Professor Lucas says that if humans continue to cut down the rainforest trees, wild animals will lose their homes and many species will become endangered very soon.", visual: '🌳', options: ['Animals will get more food', 'Wild animals will lose their homes', 'The jungle will grow bigger'], correct: 'Wild animals will lose their homes' },
+                    { qId: 'L12', book: 6, type: 'mcq', text: "How does the girl describe Jessica's personality?", audio: "My friend Jessica is very extrovert. She loves going to big music concerts, meeting new people, and organizing school parties.", visual: '🎉', options: ['Introvert', 'Extrovert', 'Stubborn'], correct: 'Extrovert' }
+                ]
+            },
+            // SECTION 2: GRAMMAR & VOCABULARY (12 Questions)
+            {
+                id: 'grammar',
+                title: 'Section 2: Grammar & Vocabulary',
+                icon: '🧩',
+                instructions: 'Look at the picture and the sentence. Choose the best word to complete the blank space.',
+                questions: [
+                    { qId: 'G2', book: 1, type: 'mcq', text: "Please, come into the classroom and ______ on your chair.", visual: '🪑', options: ['stand up', 'sit down', 'be quiet'], correct: 'sit down' },
+                    { qId: 'G3', book: 2, type: 'mcq', text: "Look at those stars far away up in the sky! ______ are beautiful.", visual: '✨', options: ['This', 'That', 'Those'], correct: 'Those' },
+                    { qId: 'G4', book: 2, type: 'mcq', text: "In my house, there ______ three bedrooms and there ______ a small kitchen.", visual: '🛏️', options: ['is / are', 'are / is', 'are / are'], correct: 'are / is' },
+                    { qId: 'G5', book: 3, type: 'mcq', text: "Every morning, my brother ______ his face and then ______ his breakfast at 7:30.", visual: '🥣', options: ['wash / eat', 'washes / eats', 'washing / eating'], correct: 'washes / eats' },
+                    { qId: 'G6', book: 3, type: 'mcq', text: "Fictional cartoon heroes are amazing! AquaBoy can swim fast, but he ______ fly in the air.", visual: '🦸‍♂️', options: ['can', 'can\'t', 'must'], correct: 'can\'t' },
+                    { qId: 'G7', book: 4, type: 'mcq', text: "I ______ brush my teeth after eating because health is important, but I ______ read the newspaper.", visual: '🪥', options: ['never / always', 'always / never', 'sometimes / often'], correct: 'always / never' },
+                    { qId: 'G8', book: 4, type: 'mcq', text: "If you have a terrible stomachache, you ______ eat chips and you ______ see a doctor.", visual: '🏥', options: ['should / shouldn\'t', 'shouldn\'t / should', 'can / can\'t'], correct: 'shouldn\'t / should' },
+                    { qId: 'G9', book: 5, type: 'mcq', text: "Last summer, our family ______ to the forest. We ______ a high mountain and stayed in a cabin.", visual: '⛰️', options: ['go / climb', 'went / climbed', 'gone / climbing'], correct: 'went / climbed' },
+                    { qId: 'G10', book: 5, type: 'mcq', text: "Tomorrow is election day at school. I ______ to give a speech because I am a candidate.", visual: '🎤', options: ['will going', 'am going', 'am go'], correct: 'am going' },
+                    { qId: 'G11', book: 6, type: 'mcq', text: "Our science teacher says that Jupiter is ______ than Earth, but it is the ______ planet in our solar system.", visual: '🪐', options: ['more big / biggest', 'bigger / most big', 'bigger / biggest'], correct: 'bigger / biggest' },
+                    { qId: 'G12', book: 6, type: 'mcq', text: "If humans continue to cut down trees in the jungle, wild animals ______ their natural habitats.", visual: '🐅', options: ['lose', 'will lose', 'lost'], correct: 'will lose' }
+                ]
+            },
+            // SECTION 3: READING COMPREHENSION (12 Questions)
+            {
+                id: 'reading',
+                title: 'Section 3: Reading',
+                icon: '📖',
+                instructions: 'Read the short text carefully and choose the correct answer to the question.',
+                questions: [
+                    { qId: 'R1', book: 1, type: 'mcq', reading: "Hello! My name is Toby. Look at my pet! It is a small green parrot. It can fly and swing on the trees.", text: "What animal is Toby’s pet?", visual: '🦜', options: ['A dog', 'A parrot', 'A fish'], correct: 'A parrot' },
+                    { qId: 'R2', book: 1, type: 'mcq', reading: "It is snack time at school. Lily has a red apple and three strawberries in her backpack. She likes apples but she dislikes grapes.", text: "Which fruit does Lily dislike?", visual: '🎒', options: ['Strawberries', 'Apples', 'Grapes'], correct: 'Grapes' },
+                    { qId: 'R3', book: 2, type: 'mcq', reading: "Welcome to my town! There is a big park near my house. In the town, you can see a school, a bank, and a modern shopping center.", text: "Where is the big park located?", visual: '🏞️', options: ['Next to the bank', 'Near the house', 'Behind the school'], correct: 'Near the house' },
+                    { qId: 'R4', book: 2, type: 'mcq', reading: "Every morning, my dad goes to work in the city. He doesn't travel by car or bike. He goes by bus because it is fast.", text: "How does the father travel to work?", visual: '🚌', options: ['By car', 'By bike', 'By bus'], correct: 'By bus' },
+                    { qId: 'R5', book: 3, type: 'mcq', reading: "David is a hardworking boy. He always wakes up at 6:30 AM. He has a shower, gets dressed, and has breakfast with his parents.", text: "What does David do immediately after having a shower?", visual: '🚿', options: ['He wakes up', 'He gets dressed', 'He has breakfast'], correct: 'He gets dressed' },
+                    { qId: 'R6', book: 3, type: 'mcq', reading: "In our free time, my international friends do many activities. Carlos is Mexican; he likes drawing. Sarah is British; she can play chess very well.", text: "What is Sarah's nationality and ability?", visual: '♟️', options: ['Mexican / drawing', 'British / playing chess', 'American / chess'], correct: 'British / playing chess' },
+                    { qId: 'R7', book: 4, type: 'mcq', reading: "Welcome to New York! Start at Times Square. Then, go straight ahead to Central Park. The pharmacy is next to the bookstore.", text: "Where should you go if you need medicine according to the guide?", visual: '💊', options: ['Central Park', 'Times Square', 'The pharmacy'], correct: 'The pharmacy' },
+                    { qId: 'R8', book: 4, type: 'mcq', reading: "Doctor Smith says: 'If you have a terrible cough and a fever, you shouldn't go to school. You must stay in bed and take some cough syrup.'", text: "What is the doctor’s advice?", visual: '🛏️', options: ['Go to school', 'Stay in bed and take cough syrup', 'Exercise outside'], correct: 'Stay in bed and take cough syrup' },
+                    { qId: 'R9', book: 5, type: 'mcq', reading: "Yesterday, detectives arrived at the flat to inspect the crime scene. They found a strange fingerprint near the window.", text: "What did the detectives find near the window?", visual: '🔎', options: ['A magnifier', 'A strange fingerprint', 'The stolen cash'], correct: 'A strange fingerprint' },
+                    { qId: 'R10', book: 5, type: 'mcq', reading: "Next month, my family is going to travel for vacation. First, we are going to do sightseeing in the morning. Then, we are going to go sunbathing.", text: "What is the family going to do first?", visual: '📸', options: ['Go sunbathing', 'Stay in a cabin', 'Do sightseeing in the morning'], correct: 'Do sightseeing in the morning' },
+                    { qId: 'R11', book: 6, type: 'mcq', reading: "Marie Curie moved to France to complete her university education. She spent many years working hard and won two Nobel Prizes.", text: "Why did Marie Curie move to France?", visual: '🎓', options: ['To win a Nobel Prize', 'To complete her university education', 'To work as an architect'], correct: 'To complete her university education' },
+                    { qId: 'R12', book: 6, type: 'mcq', reading: "The polar bear is an endangered species. Due to global warming, their natural environment is melting.", text: "Why is the polar bear considered an endangered species?", visual: '🐻‍❄️', options: ['Humans vaccinate them', 'They attack humans', 'Their natural environment is melting'], correct: 'Their natural environment is melting' }
+                ]
+            },
+            // SECTION 4: WRITING (12 Questions) - Adapted to Cloze/Text Input for digital
+            {
+                id: 'writing',
+                title: 'Section 4: Writing',
+                icon: '✍️',
+                instructions: 'Type the correct word or sentence in the box. Check your spelling!',
+                questions: [
+                    { qId: 'W1', book: 1, type: 'text', text: "Unscramble the letters to write the body part: h - o - u - s - l - d - e - r", visual: '💪', correct: 'shoulder', match: 'exact' },
+                    { qId: 'W2', book: 1, type: 'text', text: "Complete the greeting: How are you today? I am __________, thank you!", visual: '😊', correct: 'fine,happy,good', match: 'any' },
+                    { qId: 'W3', book: 2, type: 'text', text: "Complete with Present Continuous: Look! In the kitchen, my mother is ________ (cook) a delicious breakfast.", visual: '🍳', correct: 'cooking', match: 'exact' },
+                    { qId: 'W4', book: 2, type: 'text', text: "Complete with the preposition: Your video game is ________ the table, right next to the computer.", visual: '🎮 🔝 🪑', correct: 'on', match: 'exact' },
+                    { qId: 'W5', book: 3, type: 'text', text: "Type the sequence word (First, Then, Finally): To plant a tree: ________, cut the paper pot. Next, put the soil.", visual: '🌱', correct: 'first', match: 'exact' },
+                    { qId: 'W6', book: 3, type: 'text', text: "Complete with some or any: I would like pasta. Is there ________ cheese to put on top?", visual: '🧀', correct: 'any', match: 'exact' },
+                    { qId: 'W7', book: 4, type: 'text', text: "Order the sentence: homework / usually / I / afternoon / the / do / in", visual: '📝', correct: 'i usually do homework in the afternoon', match: 'includes' },
+                    { qId: 'W8', book: 4, type: 'text', text: "Complete the formal request (Hint: Use 2 words for a polite request): Hi, Tony! I ________ to invite you to celebrate my birthday party.", visual: '🎂', correct: 'would like', match: 'exact' },
+                    { qId: 'W9', book: 5, type: 'text', text: "Type the Past Simple of 'go': The firefighters ________ to the neighborhood and saved a puppy yesterday.", visual: '🚒', correct: 'went', match: 'exact' },
+                    { qId: 'W10', book: 5, type: 'text', text: "Use 'because' or 'so': We should use fluorescent bulbs ________ we want to save energy.", visual: '💡', correct: 'because', match: 'exact' },
+                    { qId: 'W11', book: 6, type: 'text', text: "Complete with relative pronoun (which / where): An observatory is a place ________ scientists study the solar system.", visual: '🔭', correct: 'where', match: 'exact' },
+                    { qId: 'W12', book: 6, type: 'text', text: "Compare (use 'more exciting than'): Football is exciting. Rafting is extreme. -> Football is ________ rafting.", visual: '⚽', correct: 'more exciting than', match: 'includes' }
+                ]
+            },
+            // SECTION 5: SPEAKING (12 Questions)
+            {
+                id: 'speaking',
+                title: 'Section 5: Speaking',
+                icon: '🗣️',
+                instructions: 'Look at the picture, read the question, and TYPE what you would say. Use the two HINT WORDS to help you build the sentence!',
+                questions: [
+                    { qId: 'S1', book: 1, type: 'speaking', text: "How many markers can you see on the school desk?", visual: '🖍️🖍️🖍️🖍️', hints: ['four', 'markers'], correct: 'four markers', match: 'includes' },
+                    { qId: 'S2', book: 1, type: 'speaking', text: "Look at the boy in the picture. How does he feel?", visual: '🌧️😢', hints: ['feels', 'sad'], correct: 'sad', match: 'includes' },
+                    { qId: 'S3', book: 2, type: 'speaking', text: "What is your favorite toy and what color is it?", visual: '🤖🔵', hints: ['favorite', 'robot'], correct: 'robot', match: 'includes' },
+                    { qId: 'S4', book: 2, type: 'speaking', text: "Where is the cat sleeping inside the bedroom?", visual: '🛏️🐈', hints: ['sleeping', 'under'], correct: 'under', match: 'includes' },
+                    { qId: 'S5', book: 3, type: 'speaking', text: "What do you like doing in your free time when it is sunny?", visual: '🚲☀️', hints: ['like', 'riding'], correct: 'riding', match: 'includes' },
+                    { qId: 'S6', book: 3, type: 'speaking', text: "What time do you usually have dinner at home?", visual: '🕗🍽️', hints: ['dinner', 'eight'], correct: 'eight', match: 'includes' },
+                    { qId: 'S7', book: 4, type: 'speaking', text: "What should you do if you have a terrible headache?", visual: '💊🛌', hints: ['should', 'rest'], correct: 'should', match: 'includes' },
+                    { qId: 'S8', book: 4, type: 'speaking', text: "Why do you love watching animated movies?", visual: '🎬🤣', hints: ['because', 'funny'], correct: 'funny', match: 'includes' },
+                    { qId: 'S9', book: 5, type: 'speaking', text: "What career are you going to study when you grow up?", visual: '📐🏗️', hints: ['going', 'architect'], correct: 'architect', match: 'includes' },
+                    { qId: 'S10', book: 5, type: 'speaking', text: "What exciting attractions did you visit at the fair last weekend?", visual: '🎡🚗', hints: ['visited', 'rode'], correct: 'rode', match: 'includes' },
+                    { qId: 'S11', book: 6, type: 'speaking', text: "Compare playing soccer with scuba diving. Which one is more difficult?", visual: '⚽🦈', hints: ['think', 'difficult'], correct: 'difficult', match: 'includes' },
+                    { qId: 'S12', book: 6, type: 'speaking', text: "Why is Earth the most extraordinary planet for human life?", visual: '🌍💧🌳', hints: ['because', 'survive'], correct: 'survive', match: 'includes' }
+                ]
+            }
+        ];
+
+        const els = {
+            welcome: document.getElementById('screen-welcome'),
+            intro: document.getElementById('screen-intro'),
+            question: document.getElementById('screen-question'),
+            results: document.getElementById('screen-results'),
+            nameInput: document.getElementById('studentName'),
+            btnNext: document.getElementById('btn-next'),
+            qContent: document.getElementById('question-content'),
+            progressBar: document.getElementById('progress-bar'),
+            qCounter: document.getElementById('question-counter'),
+            secBadge: document.getElementById('section-badge')
+        };
+
+        function selectAge(age, btnElement) {
+            student.age = age;
+            document.querySelectorAll('.age-btn').forEach(b => {
+                b.classList.remove('bg-blue-100', 'border-blue-500');
+                b.classList.add('border-blue-200');
+            });
+            btnElement.classList.remove('border-blue-200');
+            btnElement.classList.add('bg-blue-100', 'border-blue-500');
+        }
+
+        function startDiagnostic() {
+            student.name = els.nameInput.value.trim();
+            if (!student.name || !student.age) {
+                alert("Please enter your name and select your age (8 or 9) to begin!");
+                return;
+            }
+            els.welcome.classList.add('hidden-step');
+            showSectionIntro();
+        }
+
+        function showSectionIntro() {
+            const currentSection = sectionsData[state.currentSectionIdx];
+            if (!currentSection) {
+                showResults();
+                return;
+            }
+            
+            document.getElementById('intro-icon').innerText = currentSection.icon;
+            document.getElementById('intro-title').innerText = currentSection.title;
+            document.getElementById('intro-desc').innerText = currentSection.instructions;
+            
+            els.question.classList.add('hidden-step');
+            els.intro.classList.remove('hidden-step');
+        }
+
+        function startCurrentSection() {
+            els.intro.classList.add('hidden-step');
+            state.currentQuestionIdx = 0;
+            renderQuestion();
+            els.question.classList.remove('hidden-step');
+        }
+
+        function renderQuestion() {
+            const section = sectionsData[state.currentSectionIdx];
+            const q = section.questions[state.currentQuestionIdx];
+            
+            // Calc global progress
+            let currentGlobalQ = 0;
+            for(let i=0; i<state.currentSectionIdx; i++) currentGlobalQ += sectionsData[i].questions.length;
+            currentGlobalQ += state.currentQuestionIdx + 1;
+            
+            // Calcular el total de preguntas dinámicamente
+            const totalQ = sectionsData.reduce((acc, sec) => acc + sec.questions.length, 0); 
+            
+            els.progressBar.style.width = `${(currentGlobalQ / totalQ) * 100}%`;
+            els.qCounter.innerText = `Q ${currentGlobalQ}/${totalQ}`;
+            els.secBadge.innerText = section.title;
+
+            els.btnNext.classList.add('hidden'); // Hide next until answered
+            els.qContent.innerHTML = '';
+            audioPlayCount = 0; // reset for new question
+
+            let html = '';
+
+            // Visual Sticker (Always present)
+            if(q.visual) {
+                html += `<div class="sticker mb-4">${q.visual}</div>`;
+            }
+
+            // Reading Context
+            if(q.reading) {
+                html += `<div class="bg-blue-50 p-4 rounded-xl border-2 border-blue-200 mb-4 text-left w-full max-w-xl text-lg font-semibold text-gray-700 shadow-inner">📖 "${q.reading}"</div>`;
+            }
+
+            // Question Text
+            html += `<h3 class="text-2xl md:text-3xl font-black text-gray-800 mb-6 text-center">${q.text}</h3>`;
+
+            // Specific Type Render
+            if (section.id === 'listening') {
+                html += `
+                    <div class="mb-6">
+                        <button id="btn-audio" onclick="playAudio('${q.audio.replace(/'/g, "\\'")}')" class="bg-indigo-500 hover:bg-indigo-600 text-white rounded-full w-20 h-20 flex items-center justify-center text-3xl shadow-lg transition-transform hover:scale-105 active:scale-95">
+                            <i class="fa-solid fa-play ml-1"></i>
+                        </button>
+                        <p id="audio-status" class="text-sm font-bold text-gray-500 mt-2 text-center">Plays left: 2</p>
+                    </div>
+                `;
+                html += renderOptions(q.options);
+            } 
+            else if (q.type === 'mcq') {
+                html += renderOptions(q.options);
+            }
+            else if (q.type === 'text') {
+                html += `
+                    <input type="text" id="text-answer" placeholder="Type your answer here..." class="w-full max-w-md p-4 border-4 border-gray-200 rounded-xl text-xl font-bold text-center focus:border-blue-500 focus:outline-none mb-4" oninput="checkTextInput()">
+                `;
+            }
+            else if (q.type === 'speaking') {
+                html += `
+                    <div class="flex gap-3 mb-6">
+                        <span class="bg-yellow-100 border-2 border-yellow-400 text-yellow-800 font-bold px-4 py-2 rounded-lg"><i class="fa-solid fa-lightbulb"></i> Hint: ${q.hints[0]}</span>
+                        <span class="bg-yellow-100 border-2 border-yellow-400 text-yellow-800 font-bold px-4 py-2 rounded-lg"><i class="fa-solid fa-lightbulb"></i> Hint: ${q.hints[1]}</span>
+                    </div>
+                    <div class="w-full max-w-md bg-gray-50 p-4 rounded-xl border-4 border-dashed border-gray-300 relative">
+                        <textarea id="speaking-answer" rows="3" placeholder="I would say..." class="w-full bg-transparent resize-none font-bold text-lg text-gray-700 focus:outline-none" oninput="checkTextInput()"></textarea>
+                        <button onclick="startDictation()" class="absolute bottom-2 right-2 bg-red-500 text-white rounded-full w-10 h-10 flex justify-center items-center hover:bg-red-600 transition" title="Use Microphone">
+                            <i class="fa-solid fa-microphone"></i>
+                        </button>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2 text-center font-semibold">Use the hints and type your sentence, or try the microphone button!</p>
+                `;
+            }
+
+            els.qContent.innerHTML = html;
+        }
+
+        function renderOptions(options) {
+            let html = '<div class="w-full max-w-xl flex flex-col gap-3">';
+            options.forEach((opt, idx) => {
+                html += `<button class="option-btn bg-white text-gray-700 font-bold text-lg md:text-xl p-4 rounded-xl text-left w-full shadow-sm hover:shadow-md" onclick="selectOption(this, '${opt.replace(/'/g, "\\'")}')">
+                            <span class="inline-block w-8 h-8 bg-gray-100 rounded-full text-center leading-8 mr-3 text-gray-500 text-sm border-2 border-gray-200">${String.fromCharCode(65+idx)}</span>
+                            ${opt}
+                        </button>`;
+            });
+            html += '</div>';
+            return html;
+        }
+
+        function playAudio(text) {
+            if (audioPlayCount >= 2) return;
+            
+            const btn = document.getElementById('btn-audio');
+            const status = document.getElementById('audio-status');
+            
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.85; // slightly slower for kids
+                
+                btn.innerHTML = '<i class="fa-solid fa-volume-high animate-pulse"></i>';
+                btn.classList.replace('bg-indigo-500', 'bg-green-500');
+                
+                utterance.onend = () => {
+                    audioPlayCount++;
+                    status.innerText = `Plays left: ${2 - audioPlayCount}`;
+                    btn.innerHTML = '<i class="fa-solid fa-play ml-1"></i>';
+                    btn.classList.replace('bg-green-500', 'bg-indigo-500');
+                    if(audioPlayCount >= 2) {
+                        btn.classList.replace('bg-indigo-500', 'bg-gray-400');
+                        btn.classList.remove('hover:bg-indigo-600', 'hover:scale-105', 'active:scale-95');
+                        btn.style.cursor = 'not-allowed';
+                    }
+                };
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Audio not supported in this browser. Please read the text: " + text);
+                audioPlayCount = 2;
+                status.innerText = "Audio simulated.";
+            }
+        }
+
+        let currentSelectedAnswer = null;
+
+        function selectOption(btnElement, value) {
+            document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+            btnElement.classList.add('selected');
+            currentSelectedAnswer = value;
+            els.btnNext.classList.remove('hidden');
+        }
+
+        function checkTextInput() {
+            const input = document.getElementById('text-answer') || document.getElementById('speaking-answer');
+            if (input && input.value.trim().length > 0) {
+                currentSelectedAnswer = input.value.trim();
+                els.btnNext.classList.remove('hidden');
+            } else {
+                els.btnNext.classList.add('hidden');
+            }
+        }
+
+        function startDictation() {
+            if (window.hasOwnProperty('webkitSpeechRecognition') || window.hasOwnProperty('SpeechRecognition')) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                const recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = "en-US";
+
+                const btn = document.querySelector('.fa-microphone').parentElement;
+                btn.classList.replace('bg-red-500', 'bg-green-500');
+                btn.classList.add('animate-pulse');
+
+                recognition.start();
+
+                recognition.onresult = function(e) {
+                    const txt = e.results[0][0].transcript;
+                    const input = document.getElementById('speaking-answer');
+                    input.value = txt;
+                    checkTextInput();
+                    recognition.stop();
+                };
+
+                recognition.onerror = function(e) {
+                    recognition.stop();
+                    btn.classList.replace('bg-green-500', 'bg-red-500');
+                    btn.classList.remove('animate-pulse');
+                    alert("Microphone error or permission denied. Please type your answer.");
+                };
+                
+                recognition.onend = function() {
+                    btn.classList.replace('bg-green-500', 'bg-red-500');
+                    btn.classList.remove('animate-pulse');
+                }
+            } else {
+                alert("Microphone recognition not supported in your browser. Please type your answer.");
+            }
+        }
+
+        function nextQuestion() {
+            const section = sectionsData[state.currentSectionIdx];
+            const q = section.questions[state.currentQuestionIdx];
+            
+            // Auto-Grade
+            let isCorrect = false;
+            let normalizedAnswer = currentSelectedAnswer.toLowerCase().replace(/[.,!?'"]/g, '').trim();
+            
+            if (q.type === 'mcq') {
+                isCorrect = (currentSelectedAnswer === q.correct);
+            } else if (q.type === 'text') {
+                if (q.match === 'exact') {
+                    isCorrect = (normalizedAnswer === q.correct.toLowerCase());
+                } else if (q.match === 'any') {
+                    const validOpts = q.correct.split(',');
+                    isCorrect = validOpts.some(opt => normalizedAnswer.includes(opt.trim()));
+                } else if (q.match === 'includes') {
+                    isCorrect = normalizedAnswer.includes(q.correct.toLowerCase());
+                }
+            } else if (q.type === 'speaking') {
+                // For speaking, if it includes the main correct keyword, we count it for the diagnostic
+                isCorrect = normalizedAnswer.includes(q.correct.toLowerCase());
+            }
+
+            if (isCorrect) state.score++;
+
+            // Save for review
+            state.answers.push({
+                qId: q.qId,
+                section: section.title,
+                text: q.text,
+                userAns: currentSelectedAnswer,
+                correctAns: q.type === 'text' && q.match === 'any' ? q.correct.split(',')[0] : q.correct,
+                isCorrect: isCorrect
+            });
+
+            currentSelectedAnswer = null; // reset
+            window.speechSynthesis.cancel(); // stop any playing audio
+
+            // Move forward
+            state.currentQuestionIdx++;
+            if (state.currentQuestionIdx >= section.questions.length) {
+                state.currentSectionIdx++;
+                showSectionIntro(); // Show next section intro or results
+            } else {
+                renderQuestion();
+            }
+        }
+
+        function showResults() {
+            els.question.classList.add('hidden-step');
+            els.results.classList.remove('hidden-step');
+
+            // Calcular el total dinámico para la puntuación final
+            const totalQ = sectionsData.reduce((acc, sec) => acc + sec.questions.length, 0);
+
+            document.getElementById('result-name').innerText = `${student.name} (Age: ${student.age})`;
+            document.getElementById('result-score').innerText = `Final Score: ${state.score} / ${totalQ}`;
+
+            // Determine Level
+            let levelText = "";
+            let rowToHighlight = "";
+            
+            if(state.score <= 10) { levelText = "Smart Heroes 1 (Pre-A1)"; rowToHighlight = "row-A1-1"; }
+            else if(state.score <= 20) { levelText = "Smart Heroes 2 (A1.2)"; rowToHighlight = "row-A1-2"; }
+            else if(state.score <= 30) { levelText = "Smart Heroes 3 (A1+)"; rowToHighlight = "row-A1-plus"; }
+            else if(state.score <= 40) { levelText = "Smart Heroes 4 (A2.1)"; rowToHighlight = "row-A2-1"; }
+            else if(state.score <= 50) { levelText = "Smart Heroes 5 (A2.2)"; rowToHighlight = "row-A2-2"; }
+            else { levelText = "Smart Heroes 6 (A2+)"; rowToHighlight = "row-A2-plus"; }
+
+            document.getElementById('result-level').innerText = levelText;
+
+            // Highlight Map Row
+            document.querySelectorAll('.rubric-table tbody tr').forEach(tr => {
+                tr.classList.remove('bg-yellow-200', 'border-4', 'border-yellow-400', 'font-black');
+            });
+            const hlRow = document.getElementById(rowToHighlight);
+            if(hlRow) {
+                hlRow.classList.add('bg-yellow-200', 'border-4', 'border-yellow-400', 'font-black');
+            }
+
+            // Build Review List
+            const reviewContainer = document.getElementById('review-list');
+            let reviewHtml = '';
+            
+            let currentSec = '';
+            state.answers.forEach((ans, i) => {
+                if(ans.section !== currentSec) {
+                    reviewHtml += `<h4 class="font-black text-indigo-700 mt-4 mb-2 border-b-2 border-indigo-100">${ans.section}</h4>`;
+                    currentSec = ans.section;
+                }
+                
+                const icon = ans.isCorrect ? '<i class="fa-solid fa-circle-check text-green-500"></i>' : '<i class="fa-solid fa-circle-xmark text-red-500"></i>';
+                const bg = ans.isCorrect ? 'bg-green-50' : 'bg-red-50';
+                
+                reviewHtml += `
+                    <div class="${bg} p-3 rounded-lg border border-gray-200 text-sm mb-2">
+                        <div class="font-bold text-gray-800 mb-1 flex items-start gap-2">
+                            <span class="mt-1">${icon}</span> 
+                            <span>Q${i+1}: ${ans.text}</span>
+                        </div>
+                        <div class="ml-6 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+                            <div><span class="text-gray-500 font-semibold">Your Answer:</span> <span class="font-bold ${ans.isCorrect ? 'text-green-700' : 'text-red-700'}">${ans.userAns || '[No Answer]'}</span></div>
+                            ${!ans.isCorrect ? `<div><span class="text-gray-500 font-semibold">Correct:</span> <span class="font-bold text-gray-700">${ans.correctAns}</span></div>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            reviewContainer.innerHTML = reviewHtml;
+        }
+
+    </script>
+</body>
+</html>
